@@ -52,6 +52,12 @@
                         <td>{{ $member->telepon ?? '-' }}</td>
                         <td class="text-right">
                             <a href="{{ route('members.edit', $member) }}" class="text-link hover:text-link-hover">Edit</a>
+                            <span class="mx-1 text-border">|</span>
+                            <form method="POST" action="{{ route('members.destroy', $member) }}" class="inline" onsubmit="return confirm('Hapus anggota ini?')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="text-status-stopped hover:underline">Hapus</button>
+                            </form>
                         </td>
                     </tr>
                 @empty

@@ -63,12 +63,18 @@
                         </td>
                         <td class="text-right">
                             @if($borrowing->status === 'Dipinjam' || $borrowing->status === 'Terlambat')
-                                <form method="POST" action="{{ route('borrowings.return', $borrowing) }}" class="inline">
+                                <form method="POST" action="{{ route('borrowings.return', $borrowing) }}" class="inline" onsubmit="return confirm('Kembalikan buku ini?')">
                                     @csrf
                                     @method('PATCH')
                                     <button type="submit" class="text-status-running hover:underline">Kembalikan</button>
                                 </form>
+                                <span class="mx-1 text-border">|</span>
                             @endif
+                            <form method="POST" action="{{ route('borrowings.destroy', $borrowing) }}" class="inline" onsubmit="return confirm('Hapus peminjaman ini?')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="text-status-stopped hover:underline">Hapus</button>
+                            </form>
                         </td>
                     </tr>
                 @empty
