@@ -1,5 +1,5 @@
 <?php
 
-it('redirects unauthenticated users to login', function () {
-    $this->get('/')->assertRedirect(route('login'));
+it('shows landing page', function () {
+    $this->get('/')->assertOk()->assertSee('Sistem Perpustakaan');
 });
