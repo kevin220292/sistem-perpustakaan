@@ -7,6 +7,30 @@
         </a>
     </x-page-header>
 
+    <x-form-card action="{{ route('books.index') }}" method="GET">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-end">
+            <div class="flex-1">
+                <label for="search" class="form-label">Search</label>
+                <input type="text" id="search" name="search" value="{{ request('search') }}" placeholder="Judul, penulis, ISBN, penerbit..." class="form-input" />
+            </div>
+            <div class="w-full sm:w-48">
+                <label for="category_id" class="form-label">Kategori</label>
+                <select id="category_id" name="category_id" class="form-input">
+                    <option value="">Semua Kategori</option>
+                    @foreach($categories as $category)
+                        <option value="{{ $category->id }}" {{ request('category_id') == $category->id ? 'selected' : '' }}>
+                            {{ $category->nama }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+            <div class="flex gap-2">
+                <button type="submit" class="btn-primary">Filter</button>
+                <a href="{{ route('books.index') }}" class="btn-secondary">Reset</a>
+            </div>
+        </div>
+    </x-form-card>
+
     <x-card>
         <table class="data-table">
             <thead>
