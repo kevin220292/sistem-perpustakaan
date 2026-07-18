@@ -9,9 +9,21 @@ use Illuminate\Http\Request;
 
 class BorrowingController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $borrowings = Borrowing::with(['member', 'book'])->latest()->paginate(15);
+        $query = Borrowing::with(['member', 'book']);
+
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->whereHas('member', fn ($q) => $q->where('nama', 'like', "%{$search}%"))
+                ->orWhereHas('book', fn ($q) => $q->where('judul', 'like', "%{$search}%"));
+        }
+
+        if ($request->filled('status')) {
+            $query->where('status', $request->status);
+        }
+
+        $borrowings = $query->latest()->paginate(15)->withQueryString();
 
         return view('borrowings.index', compact('borrowings'));
     }

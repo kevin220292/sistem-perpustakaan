@@ -7,6 +7,28 @@
         </a>
     </x-page-header>
 
+    <x-form-card action="{{ route('borrowings.index') }}" method="GET">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-end">
+            <div class="flex-1">
+                <label for="search" class="form-label">Search</label>
+                <input type="text" id="search" name="search" value="{{ request('search') }}" placeholder="Nama anggota / judul buku..." class="form-input" />
+            </div>
+            <div class="w-full sm:w-48">
+                <label for="status" class="form-label">Status</label>
+                <select id="status" name="status" class="form-input">
+                    <option value="">Semua Status</option>
+                    <option value="Dipinjam" {{ request('status') === 'Dipinjam' ? 'selected' : '' }}>Dipinjam</option>
+                    <option value="Dikembalikan" {{ request('status') === 'Dikembalikan' ? 'selected' : '' }}>Dikembalikan</option>
+                    <option value="Terlambat" {{ request('status') === 'Terlambat' ? 'selected' : '' }}>Terlambat</option>
+                </select>
+            </div>
+            <div class="flex gap-2">
+                <button type="submit" class="btn-primary">Filter</button>
+                <a href="{{ route('borrowings.index') }}" class="btn-secondary">Reset</a>
+            </div>
+        </div>
+    </x-form-card>
+
     <x-card>
         <table class="data-table">
             <thead>
